@@ -1,0 +1,35 @@
+{
+  "name": "recipe-helper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local recipe repository: LLM-powered recipe ingestion, markdown flat-file storage, search, scaling, and a web UI.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,green \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "tsx watch src/server.ts",
+    "dev:web": "vite web",
+    "build": "tsc -p tsconfig.json && vite build web",
+    "start": "node dist/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p web/tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@fastify/static": "^8.2.0",
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.4.5",
+    "fastify": "^5.2.0",
+    "js-yaml": "^4.1.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "concurrently": "^9.1.0",
+    "preact": "^10.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0"
+  }
+}
